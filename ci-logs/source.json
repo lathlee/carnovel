@@ -1,0 +1,38 @@
+{
+  "name": "CacheClean Source",
+  "identifier": "com.lath.cacheclean.source",
+  "subtitle": "iPhone 缓存清理（worse_query）",
+  "description": "扫描各 App 缓存，勾选后批量清理。iOS 26/27 非越狱。",
+  "iconURL": "https://raw.githubusercontent.com/lathlee/carnovel/cacheclean-build/ci-logs/icon.png",
+  "website": "https://github.com/lathlee/carnovel",
+  "tintColor": "#34D399",
+  "featuredApps": ["com.lath.cacheclean"],
+  "apps": [
+    {
+      "name": "缓存清理",
+      "bundleIdentifier": "com.lath.cacheclean",
+      "developerName": "Lath",
+      "subtitle": "扫描 → 勾选 → 清理 App 缓存",
+      "localizedDescription": "无需越狱。扫描每个 App 的 Library/Caches 与 tmp，按大小排序，勾选后一次清理。默认勾选 50MB 以上的项。需要签名工具保留 App Group 权限。",
+      "iconURL": "https://raw.githubusercontent.com/lathlee/carnovel/cacheclean-build/ci-logs/icon.png",
+      "tintColor": "#34D399",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "1.2.1",
+          "buildVersion": "4",
+          "date": "2026-12-11",
+          "size": 180619,
+          "downloadURL": "https://raw.githubusercontent.com/lathlee/carnovel/cacheclean-build/ci-logs/CacheClean-1.2.1-unsigned.ipa",
+          "localizedDescription": "选中项只显示勾，不再高亮整行；界面颜色跟随系统深浅色。",
+          "minOSVersion": "26.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": ["com.apple.security.application-groups"],
+        "privacy": {}
+      }
+    }
+  ],
+  "news": []
+}
