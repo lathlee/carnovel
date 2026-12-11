@@ -150,7 +150,7 @@ jobs:
                     "date": "$(date -u '+%Y-%m-%d')",
                     "size": $SIZE,
                     "downloadURL": "$RAW_BASE/CacheClean-$VER-unsigned.ipa",
-                    "localizedDescription": "列表单击直接切换选中并显示已选缓存合计；右侧 ⓘ 进入 App 明细页。",
+                    "localizedDescription": "选中项只显示勾，不再高亮整行；界面颜色跟随系统深浅色。",
                     "minOSVersion": "26.0"
                   }
                 ],

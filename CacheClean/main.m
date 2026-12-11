@@ -140,7 +140,7 @@ static NSString *CCBytes(unsigned long long bytes)
     button.autoresizingMask = UIViewAutoresizingFlexibleWidth;
     [button setTitle:[NSString stringWithFormat:@"只清理这个 App（%@）", CCBytes(self.item.total)]
             forState:UIControlStateNormal];
-    button.backgroundColor = [UIColor colorWithRed:0.10 green:0.55 blue:0.38 alpha:1.0];
+    button.backgroundColor = [UIColor systemGreenColor];
     [button setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
     button.layer.cornerRadius = 10;
     [button addTarget:self action:@selector(cleanOne) forControlEvents:UIControlEventTouchUpInside];
@@ -172,18 +172,18 @@ static NSString *CCBytes(unsigned long long bytes)
         case 2:
             cell.textLabel.text = @"缓存 Library/Caches";
             cell.detailTextLabel.text = CCBytes(self.item.caches);
-            cell.detailTextLabel.textColor = [UIColor colorWithRed:0.10 green:0.55 blue:0.38 alpha:1.0];
+            cell.detailTextLabel.textColor = [UIColor systemGreenColor];
             break;
         case 3:
             cell.textLabel.text = @"临时文件 tmp";
             cell.detailTextLabel.text = CCBytes(self.item.temp);
-            cell.detailTextLabel.textColor = [UIColor colorWithRed:0.10 green:0.55 blue:0.38 alpha:1.0];
+            cell.detailTextLabel.textColor = [UIColor systemGreenColor];
             break;
         case 4:
             cell.textLabel.text = @"合计可清理";
             cell.detailTextLabel.text = CCBytes(self.item.total);
             cell.detailTextLabel.font = [UIFont boldSystemFontOfSize:17];
-            cell.detailTextLabel.textColor = [UIColor colorWithRed:0.10 green:0.55 blue:0.38 alpha:1.0];
+            cell.detailTextLabel.textColor = [UIColor systemGreenColor];
             break;
         case 5:
             cell.textLabel.text = @"容器路径";
@@ -310,14 +310,14 @@ static NSString *CCBytes(unsigned long long bytes)
 
     UIView *card = [[UIView alloc] initWithFrame:CGRectMake(10, 54, 300, 86)];
     card.autoresizingMask = UIViewAutoresizingFlexibleWidth;
-    card.backgroundColor = [UIColor colorWithRed:0.94 green:0.97 blue:0.95 alpha:1.0];
+    card.backgroundColor = [UIColor secondarySystemBackgroundColor];
     card.layer.cornerRadius = 10;
     [header addSubview:card];
 
     UILabel *big = [[UILabel alloc] initWithFrame:CGRectMake(14, 8, 272, 32)];
     big.autoresizingMask = UIViewAutoresizingFlexibleWidth;
     big.font = [UIFont boldSystemFontOfSize:21];
-    big.textColor = [UIColor colorWithRed:0.08 green:0.45 blue:0.31 alpha:1.0];
+    big.textColor = [UIColor systemGreenColor];
     big.text = @"已选可清理 0 B";
     [card addSubview:big];
     self.summaryBig = big;
@@ -325,7 +325,7 @@ static NSString *CCBytes(unsigned long long bytes)
     UILabel *sub = [[UILabel alloc] initWithFrame:CGRectMake(14, 40, 272, 20)];
     sub.autoresizingMask = UIViewAutoresizingFlexibleWidth;
     sub.font = [UIFont systemFontOfSize:12];
-    sub.textColor = [UIColor darkGrayColor];
+    sub.textColor = [UIColor secondaryLabelColor];
     sub.text = @"共扫出 0 B · 0 个 App · 已选 0 项";
     [card addSubview:sub];
     self.summarySub = sub;
@@ -664,18 +664,16 @@ static NSString *CCBytes(unsigned long long bytes)
     cell.textLabel.font = [UIFont boldSystemFontOfSize:15];
     cell.detailTextLabel.text = CCBytes(item.total);
     cell.detailTextLabel.font = [UIFont boldSystemFontOfSize:15];
-    cell.detailTextLabel.textColor = [UIColor colorWithRed:0.08 green:0.45 blue:0.31 alpha:1.0];
+    cell.detailTextLabel.textColor = [UIColor systemGreenColor];
     cell.selectionStyle = UITableViewCellSelectionStyleNone;
     cell.accessoryType = UITableViewCellAccessoryNone;
     cell.accessoryView = nil;
-    cell.contentView.backgroundColor = item.selected
-        ? [UIColor colorWithRed:0.94 green:0.97 blue:0.95 alpha:1.0]
-        : [UIColor clearColor];
+    cell.contentView.backgroundColor = [UIColor clearColor];
 
     UILabel *mark = [[UILabel alloc] initWithFrame:CGRectMake(3, 21, 12, 18)];
     mark.tag = 202;
     mark.font = [UIFont boldSystemFontOfSize:13];
-    mark.textColor = [UIColor colorWithRed:0.08 green:0.45 blue:0.31 alpha:1.0];
+    mark.textColor = [UIColor systemGreenColor];
     mark.text = item.selected ? @"✓" : @"";
     [cell.contentView addSubview:mark];
 
@@ -695,11 +693,11 @@ static NSString *CCBytes(unsigned long long bytes)
 
     UIView *track = [[UIView alloc] initWithFrame:CGRectMake(16, 59, MAX(40, width - 32), 3)];
     track.tag = 201;
-    track.backgroundColor = [UIColor colorWithRed:0.90 green:0.92 blue:0.91 alpha:1.0];
+    track.backgroundColor = [UIColor tertiarySystemFillColor];
     track.layer.cornerRadius = 1.5;
     UIView *fill = [[UIView alloc] initWithFrame:CGRectMake(0, 0,
         MAX(2, (width - 32) * (double)item.total / (double)self.maxTotal), 3)];
-    fill.backgroundColor = [UIColor colorWithRed:0.10 green:0.55 blue:0.38 alpha:1.0];
+    fill.backgroundColor = [UIColor systemGreenColor];
     fill.layer.cornerRadius = 1.5;
     [track addSubview:fill];
     [cell.contentView addSubview:track];
