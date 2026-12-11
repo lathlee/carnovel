@@ -61,7 +61,7 @@ static NSString *CCBytes(unsigned long long bytes)
 {
     [super viewDidLoad];
     self.title = @"日志";
-    self.view.backgroundColor = UIColor.systemBackground;
+    self.view.backgroundColor = [UIColor systemBackgroundColor];
 
     UITextView *tv = [[UITextView alloc] initWithFrame:CGRectZero];
     tv.translatesAutoresizingMaskIntoConstraints = NO;
@@ -110,7 +110,7 @@ static NSString *CCBytes(unsigned long long bytes)
 {
     [super viewDidLoad];
     self.title = @"缓存清理";
-    self.view.backgroundColor = UIColor.systemBackground;
+    self.view.backgroundColor = [UIColor systemBackgroundColor];
     [self.tableView registerClass:UITableViewCell.class forCellReuseIdentifier:kCCCellID];
     self.tableView.rowHeight = 62;
     self.refreshControl = [[UIRefreshControl alloc] init];
@@ -128,7 +128,7 @@ static NSString *CCBytes(unsigned long long bytes)
     UILabel *status = [[UILabel alloc] initWithFrame:CGRectMake(12, 52, 296, 40)];
     status.autoresizingMask = UIViewAutoresizingFlexibleWidth;
     status.font = [UIFont systemFontOfSize:13];
-    status.textColor = UIColor.secondaryLabel;
+    status.textColor = [UIColor secondaryLabelColor];
     status.numberOfLines = 2;
     status.text = @"点「扫描」开始。清理前请先关闭目标 App。";
     [header addSubview:status];
@@ -197,7 +197,7 @@ static NSString *CCBytes(unsigned long long bytes)
     } else {
         NSMutableArray *result = [NSMutableArray array];
         for (CCAppItem *item in self.allItems) {
-            if ([item.name.localizedCaseInsensitiveContainsString:q] || [item.bundleID.localizedCaseInsensitiveContainsString:q]) {
+            if ([item.name localizedCaseInsensitiveContainsString:q] || [item.bundleID localizedCaseInsensitiveContainsString:q]) {
                 [result addObject:item];
             }
         }
@@ -381,7 +381,7 @@ static NSString *CCBytes(unsigned long long bytes)
     cell.textLabel.text = item.name;
     cell.detailTextLabel.text = [NSString stringWithFormat:@"%@  ·  缓存 %@  ·  临时 %@", item.bundleID, CCBytes(item.caches), CCBytes(item.temp)];
     cell.detailTextLabel.font = [UIFont systemFontOfSize:11];
-    cell.detailTextLabel.textColor = UIColor.secondaryLabel;
+    cell.detailTextLabel.textColor = [UIColor secondaryLabelColor];
     cell.accessoryType = item.selected ? UITableViewCellAccessoryCheckmark : UITableViewCellAccessoryNone;
     return cell;
 }
