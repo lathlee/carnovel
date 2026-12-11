@@ -150,7 +150,7 @@ jobs:
                     "date": "$(date -u '+%Y-%m-%d')",
                     "size": $SIZE,
                     "downloadURL": "$RAW_BASE/CacheClean-$VER-unsigned.ipa",
-                    "localizedDescription": "扫描结果新增汇总卡片（总可释放/缓存/临时/已选）、按大小分组的列表、每个 App 的缓存与临时明细页。",
+                    "localizedDescription": "列表单击直接切换选中并显示已选缓存合计；右侧 ⓘ 进入 App 明细页。",
                     "minOSVersion": "26.0"
                   }
                 ],

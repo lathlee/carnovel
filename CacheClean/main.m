@@ -25,6 +25,13 @@ static NSString *const kCCRescanNotification = @"CCRescanNotification";
 }
 @end
 
+@interface CCInfoButton : UIButton
+@property (nonatomic, assign) NSInteger section;
+@property (nonatomic, assign) NSInteger row;
+@end
+@implementation CCInfoButton
+@end
+
 static BOOL CCConfirmFullScan(NSString *what, int64_t ids, double seconds)
 {
     (void)what; (void)ids; (void)seconds;
@@ -309,9 +316,9 @@ static NSString *CCBytes(unsigned long long bytes)
 
     UILabel *big = [[UILabel alloc] initWithFrame:CGRectMake(14, 8, 272, 32)];
     big.autoresizingMask = UIViewAutoresizingFlexibleWidth;
-    big.font = [UIFont boldSystemFontOfSize:23];
+    big.font = [UIFont boldSystemFontOfSize:21];
     big.textColor = [UIColor colorWithRed:0.08 green:0.45 blue:0.31 alpha:1.0];
-    big.text = @"尚未扫描";
+    big.text = @"已选可清理 0 B";
     [card addSubview:big];
     self.summaryBig = big;
 
@@ -319,7 +326,7 @@ static NSString *CCBytes(unsigned long long bytes)
     sub.autoresizingMask = UIViewAutoresizingFlexibleWidth;
     sub.font = [UIFont systemFontOfSize:12];
     sub.textColor = [UIColor darkGrayColor];
-    sub.text = @"点下方「扫描」开始";
+    sub.text = @"共扫出 0 B · 0 个 App · 已选 0 项";
     [card addSubview:sub];
     self.summarySub = sub;
 
@@ -327,7 +334,7 @@ static NSString *CCBytes(unsigned long long bytes)
     detail.autoresizingMask = UIViewAutoresizingFlexibleWidth;
     detail.font = [UIFont systemFontOfSize:11];
     detail.textColor = [UIColor secondaryLabelColor];
-    detail.text = @"清理前请先关闭目标 App";
+    detail.text = @"点行切换选中 · 点 ⓘ 看明细 · 清理前先关闭 App";
     [card addSubview:detail];
     self.summaryDetail = detail;
 
@@ -347,6 +354,7 @@ static NSString *CCBytes(unsigned long long bytes)
     [super viewWillAppear:animated];
     self.navigationController.toolbarHidden = NO;
     [self.tableView reloadData];
+    [self updateSummary];
 }
 
 - (void)buildToolbar
@@ -395,10 +403,11 @@ static NSString *CCBytes(unsigned long long bytes)
         temp += item.temp;
         if (item.selected) { selected += item.total; selectedCount++; }
     }
-    self.summaryBig.text = [NSString stringWithFormat:@"可释放 %@", CCBytes(cache + temp)];
-    self.summarySub.text = [NSString stringWithFormat:@"扫出 %lu 个 App · 已选 %lu 项（%@）",
-                            (unsigned long)self.allItems.count, (unsigned long)selectedCount, CCBytes(selected)];
-    self.summaryDetail.text = [NSString stringWithFormat:@"缓存 %@ · 临时 %@ · 点 App 看明细", CCBytes(cache), CCBytes(temp)];
+    self.summaryBig.text = [NSString stringWithFormat:@"已选可清理 %@", CCBytes(selected)];
+    self.summarySub.text = [NSString stringWithFormat:@"共扫出 %@ · %lu 个 App · 已选 %lu 项",
+                            CCBytes(cache + temp), (unsigned long)self.allItems.count, (unsigned long)selectedCount];
+    self.summaryDetail.text = [NSString stringWithFormat:@"缓存 %@ · 临时 %@ · 点行切换选中，点 ⓘ 看明细",
+                               CCBytes(cache), CCBytes(temp)];
 }
 
 #pragma mark Filter + sections
@@ -469,7 +478,7 @@ static NSString *CCBytes(unsigned long long bytes)
     WQScanCancellation *cancel = self.scanCancel;
     self.summaryBig.text = @"扫描中…";
     self.summarySub.text = @"正在查找 App 容器";
-    self.summaryDetail.text = @"首次扫描可能需要几分钟，请保持 App 在前台";
+    self.summaryDetail.text = @"首次扫描可能需要几分钟 · 点行切换选中，点 ⓘ 看明细";
     self.statusLabel.text = @"";
 
     dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
@@ -647,7 +656,7 @@ static NSString *CCBytes(unsigned long long bytes)
 {
     UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:kCCCellID forIndexPath:indexPath];
     for (UIView *v in [cell.contentView.subviews copy]) {
-        if (v.tag == 200 || v.tag == 201) [v removeFromSuperview];
+        if (v.tag == 200 || v.tag == 201 || v.tag == 202) [v removeFromSuperview];
     }
 
     CCAppItem *item = self.sections[indexPath.section][indexPath.row];
@@ -656,7 +665,25 @@ static NSString *CCBytes(unsigned long long bytes)
     cell.detailTextLabel.text = CCBytes(item.total);
     cell.detailTextLabel.font = [UIFont boldSystemFontOfSize:15];
     cell.detailTextLabel.textColor = [UIColor colorWithRed:0.08 green:0.45 blue:0.31 alpha:1.0];
-    cell.accessoryType = item.selected ? UITableViewCellAccessoryCheckmark : UITableViewCellAccessoryDisclosureIndicator;
+    cell.selectionStyle = UITableViewCellSelectionStyleNone;
+    cell.accessoryType = UITableViewCellAccessoryNone;
+    cell.accessoryView = nil;
+    cell.contentView.backgroundColor = item.selected
+        ? [UIColor colorWithRed:0.94 green:0.97 blue:0.95 alpha:1.0]
+        : [UIColor clearColor];
+
+    UILabel *mark = [[UILabel alloc] initWithFrame:CGRectMake(3, 21, 12, 18)];
+    mark.tag = 202;
+    mark.font = [UIFont boldSystemFontOfSize:13];
+    mark.textColor = [UIColor colorWithRed:0.08 green:0.45 blue:0.31 alpha:1.0];
+    mark.text = item.selected ? @"✓" : @"";
+    [cell.contentView addSubview:mark];
+
+    CCInfoButton *info = [CCInfoButton buttonWithType:UIButtonTypeInfoDark];
+    info.section = indexPath.section;
+    info.row = indexPath.row;
+    [info addTarget:self action:@selector(infoTapped:) forControlEvents:UIControlEventTouchUpInside];
+    cell.accessoryView = info;
 
     CGFloat width = cell.contentView.bounds.size.width;
     UILabel *sub = [[UILabel alloc] initWithFrame:CGRectMake(16, 36, MAX(80, width - 120), 16)];
@@ -682,8 +709,19 @@ static NSString *CCBytes(unsigned long long bytes)
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
     [tableView deselectRowAtIndexPath:indexPath animated:YES];
+    CCAppItem *item = self.sections[indexPath.section][indexPath.row];
+    item.selected = !item.selected;
+    [tableView reloadRowsAtIndexPaths:@[indexPath] withRowAnimation:UITableViewRowAnimationNone];
+    [self updateSummary];
+}
+
+- (void)infoTapped:(CCInfoButton *)sender
+{
+    if (sender.section >= (NSInteger)self.sections.count) return;
+    NSArray *bucket = self.sections[sender.section];
+    if (sender.row >= (NSInteger)bucket.count) return;
     CCAppDetailViewController *detail = [CCAppDetailViewController new];
-    detail.item = self.sections[indexPath.section][indexPath.row];
+    detail.item = bucket[sender.row];
     [self.navigationController pushViewController:detail animated:YES];
 }
 
