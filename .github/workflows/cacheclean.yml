@@ -41,8 +41,10 @@ jobs:
         run: |
           VER=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' CacheClean/Info.plist)
           [ -n "$VER" ] || { echo "版本号读取失败"; exit 1; }
+          BUILD=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' CacheClean/Info.plist)
           echo "VER=$VER" >> "$GITHUB_ENV"
-          echo "本次构建版本: $VER"
+          echo "BUILD=$BUILD" >> "$GITHUB_ENV"
+          echo "本次构建版本: $VER ($BUILD)"
 
       - name: 编译（未签名 / ad-hoc）
         id: build
@@ -144,11 +146,11 @@ jobs:
                 "versions": [
                   {
                     "version": "$VER",
-                    "buildVersion": "1",
+                    "buildVersion": "$BUILD",
                     "date": "$(date -u '+%Y-%m-%d')",
                     "size": $SIZE,
                     "downloadURL": "$RAW_BASE/CacheClean-$VER-unsigned.ipa",
-                    "localizedDescription": "首个版本：扫描、搜索、勾选、批量清理、日志。",
+                    "localizedDescription": "扫描结果新增汇总卡片（总可释放/缓存/临时/已选）、按大小分组的列表、每个 App 的缓存与临时明细页。",
                     "minOSVersion": "26.0"
                   }
                 ],
