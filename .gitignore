@@ -25,6 +25,7 @@ out/
 !CarNotify/CarNotify/Assets.xcassets/AppIcon.appiconset/*.png
 !GlassNotify/GlassNotify/Assets.xcassets/AppIcon.appiconset/*.png
 !GlassView/GlassView/Assets.xcassets/AppIcon.appiconset/*.png
+!CacheClean/icon.png
 
 # ── Python ────────────────────────────────────────────────
 __pycache__/
